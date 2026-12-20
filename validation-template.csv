@@ -1,0 +1,4 @@
+test_id,test_case,description,expected_result,actual_result,status,evidence_file
+T01,Normal Insert,Insert 24 valid rows across customers/products/orders/order_items,All 24 rows inserted successfully,SELECT COUNT(*) FROM orders returns 24,PASS,t01_normal_insert.png
+T02,NOT NULL Violation,Insert order row with NULL status,Rejected due to NOT NULL constraint on status,Error: Column 'status' cannot be null,PASS,t02_missing_status.png
+T03,CHECK Violation,Insert order_items row with quantity = 0 or negative,Rejected due to CHECK (quantity > 0) constraint,Error: Check constraint 'chk_items_quantity' is violated,PASS,t03_check_violation.png
